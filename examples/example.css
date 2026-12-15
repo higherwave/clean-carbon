@@ -1,0 +1,20 @@
+/* The example page's layout. Only tokens from ../tokens/clean-carbon.css: no hex values, no font names. */
+body { margin: 0; background: var(--at-page); color: var(--at-ink); font-family: var(--at-font-text); }
+.bar { display: flex; align-items: center; gap: var(--at-space-lg); padding: var(--at-space-sm) var(--at-space-lg); background: var(--at-canvas); border-bottom: 1px solid var(--at-hairline); }
+.brand { font-weight: 600; }
+nav { display: flex; gap: var(--at-space-md); }
+a { color: var(--at-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--at-space-xl) var(--at-space-lg); }
+h1, h2, h3 { margin: 0 0 var(--at-space-xs); }
+.lede { color: var(--at-muted); margin: 0 0 var(--at-space-xl); }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--at-space-md); margin-bottom: var(--at-space-xl); }
+.cards h2 { grid-column: 1 / -1; }
+.card { background: var(--at-canvas); border: 1px solid var(--at-hairline); border-radius: var(--at-radius-md); padding: var(--at-space-md); }
+.figure { font-size: 2rem; margin: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--at-canvas); border-radius: var(--at-radius-md); }
+th, td { text-align: left; padding: var(--at-space-sm) var(--at-space-md); border-bottom: 1px solid var(--at-hairline); }
+.tag { background: var(--at-surface-strong); border-radius: var(--at-radius-sm); padding: var(--at-space-xxs) var(--at-space-xs); }
+.button { display: inline-block; margin-top: var(--at-space-md); background: var(--at-primary); color: var(--at-on-primary); border-radius: var(--at-radius-sm); padding: var(--at-space-xs) var(--at-space-md); }
+.button:hover { background: var(--at-primary-active); text-decoration: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

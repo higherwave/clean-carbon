@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Example: project overview</title>
+    <link rel="stylesheet" href="../tokens/clean-carbon.css" />
+    <link rel="stylesheet" href="example.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <span class="brand">Sample app</span>
+      <nav aria-label="Main">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#tasks">Tasks</a>
+      </nav>
+    </header>
+    <main id="overview">
+      <h1>Project overview</h1>
+      <p class="lede">A small page built only from Clean Carbon tokens, with made-up content.</p>
+      <section class="cards" aria-labelledby="summary">
+        <h2 id="summary">Summary</h2>
+        <article class="card">
+          <h3>Open tasks</h3>
+          <p class="figure">12</p>
+        </article>
+        <article class="card">
+          <h3>Due this week</h3>
+          <p class="figure">4</p>
+        </article>
+      </section>
+      <section aria-labelledby="tasks">
+        <h2 id="tasks">Tasks</h2>
+        <table>
+          <caption class="visually-hidden">Open tasks</caption>
+          <thead>
+            <tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Draft the onboarding checklist</td><td>Sample Person A</td><td><span class="tag">In progress</span></td></tr>
+            <tr><td>Review the pricing page</td><td>Sample Person B</td><td><span class="tag">Not started</span></td></tr>
+          </tbody>
+        </table>
+        <p><a class="button" href="#tasks">Add task</a></p>
+      </section>
+    </main>
+  </body>
+</html>

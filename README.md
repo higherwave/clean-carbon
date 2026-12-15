@@ -1,0 +1,29 @@
+# Clean Carbon
+
+The Clean Carbon design system: Carbon's components with a restyled token layer. This repository is written by a script from the design system's sources. **Do not edit it by hand**; changes made here are overwritten.
+
+- Follows Harmonic design system **version 1** (core release 1.0).
+- Source stamp: `78f012837825`.
+
+## What is here
+
+| Path | What it holds |
+| --- | --- |
+| `DESIGN-BRIEF.md` | The rules an AI design tool follows. Read first. |
+| `tokens/clean-carbon.css` | The compiled tokens, light and dark. |
+| `tokens/tokens.json` | The same tokens as a list. |
+| `scss/` | The token sources and type roles. |
+| `harmonic/` | The pinned Harmonic version and the map from its tokens to these. |
+| `rules/components.json` | The Carbon components a page may use. |
+| `examples/` | A small example page. |
+
+## Use
+
+Import Carbon, then the tokens:
+
+```css
+@import '@carbon/react';
+@import './tokens/clean-carbon.css';
+```
+
+Light is the default. Set `data-theme="dark"` on the root element for dark mode.
