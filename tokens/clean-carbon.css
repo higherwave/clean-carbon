@@ -1,4 +1,4 @@
-/* Clean Carbon tokens: light (the default) and dark. Use var(--at-*) and var(--cds-*) only, never a literal color.
+/* Clean Carbon tokens: light (the default) and dark, then one class per type role. Use var(--at-*) and var(--cds-*) only, never a literal color.
    Written by a script from the Clean Carbon sources. Do not edit by hand: change the token in Harmonic or in the app, then run the sync. */
 
 :root, [data-theme=light] {
@@ -1189,4 +1189,124 @@ html[data-input=pointer] .cds--btn--tertiary:focus:not(:hover) {
 }
 :root[data-theme=dark] .cds--content-switcher--selected {
   --cds-text-inverse: var(--at-on-primary);
+}
+.heading-1 {
+  font: 400 2rem/1.14 var(--at-font-display);
+  letter-spacing: 0;
+}
+
+.heading-2 {
+  font: 475 1.375rem/1.3 var(--at-font-display);
+  letter-spacing: 0;
+}
+
+.heading-section {
+  font: 475 1.125rem/1.33 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.heading-3 {
+  font: 475 1rem/1.4 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.heading-4 {
+  font: 475 1rem/1.4 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.page-description {
+  font: 475 1rem/1.4 var(--at-font-text);
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.display-xl {
+  font: 475 3rem/1.05 var(--at-font-display);
+  letter-spacing: 0;
+}
+
+.display-lg {
+  font: 400 2.5rem/1.14 var(--at-font-display);
+  letter-spacing: 0;
+}
+
+.display-md {
+  font: 400 2rem/1.14 var(--at-font-display);
+  letter-spacing: 0;
+}
+
+.display-sm {
+  font: 400 1.75rem/1.14 var(--at-font-display);
+  letter-spacing: 0;
+}
+
+.title-lg {
+  font: 400 1.5rem/1.28 var(--at-font-display);
+  letter-spacing: 0;
+}
+
+.panel-title {
+  font: 475 1.375rem/1.3 var(--at-font-display);
+  letter-spacing: 0;
+}
+
+.title-md {
+  font: 400 1.25rem/1.43 var(--at-font-display);
+  letter-spacing: 0;
+}
+
+.title-sm {
+  font: 475 1.125rem/1.33 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.label-md {
+  font: 475 1rem/1.4 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.button {
+  font: 475 0.875rem/1.25 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.button-sm {
+  font: 475 0.875rem/1.25 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.body-md {
+  font: 400 0.875rem/1.25 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.reading-lg {
+  font: 400 1rem/1.55 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.reading-md {
+  font: 400 0.875rem/1.55 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  font: 475 0.875rem/1.35 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.eyebrow-sm {
+  font: 400 0.75rem/1.35 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.caption {
+  font: 475 0.75rem/1.35 var(--at-font-text);
+  letter-spacing: 0;
+}
+
+.meta {
+  font: 400 0.75rem/1.35 var(--at-font-text);
+  letter-spacing: 0;
 }

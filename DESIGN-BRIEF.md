@@ -11,7 +11,9 @@ Read this before drawing anything. Everything you make is checked against these 
 5. **Semantic structure.** One `h1` per page, headings in order, landmarks (`header`, `nav`, `main`), a `lang` on the page, and a visible label on every control.
 6. **Both themes.** Light is the default; dark is `data-theme="dark"` on the page. A page must read correctly in both, and at tablet width (744 to 1024 px).
 7. **Sentence case** for every label and heading.
-8. **Start from slots and page patterns.** `slots/` holds the larger building blocks (tables, filter rail, detail panel, empty state and more) and `page-patterns/` whole pages built from them, each with sample content. Pick the nearest one before composing anything yourself, and say which you used.
+8. **No raw pixel sizes.** Only `0` and `1px` (a hairline) may be written in pixels. Spacing and radius come from the `--at-space-*` and `--at-radius-*` tokens. Sizes that are not spacing (a sidebar width, a column width, an icon box) are written in `rem` or set with flex, grid or a percentage. No numeric `z-index`: use the `--at-z-*` layers. Never set `font-size`, `line-height`, `letter-spacing` or `font-family` by hand.
+9. **Type comes from named roles.** Every piece of text uses one role from `scss/tokens.scss` (`heading-1`, `heading-section`, `label-md`, `reading-md`, `body-md`, `eyebrow-sm`, `caption`, `meta` and the others listed there). In a static page use the class of the same name; in React use `@include role('name')` in the component's stylesheet. If no role fits, say so rather than inventing a size.
+10. **Start from slots and page patterns.** `slots/` holds the larger building blocks (tables, filter rail, detail panel, empty state and more) and `page-patterns/` whole pages built from them, each with sample content. Pick the nearest one before composing anything yourself, and say which you used.
 
 ## Where things are
 
