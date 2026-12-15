@@ -1,0 +1,142 @@
+{
+  "slot": "key-figures",
+  "components": [
+    {
+      "name": "Grid",
+      "import": "@carbon/react"
+    },
+    {
+      "name": "Column",
+      "import": "@carbon/react"
+    },
+    {
+      "name": "Tile",
+      "import": "@carbon/react"
+    },
+    {
+      "name": "SkeletonText",
+      "import": "@carbon/react"
+    }
+  ],
+  "props": {
+    "figures": "One Tile per figure: label in role('label'), value in role('heading-3') marked not-a-heading, change and the trend in words (\"up 4% on last month\"). history: a small line under the value (an SVG polyline in the text colour, aria-hidden)"
+  },
+  "states": {
+    "default": "A row of tiles",
+    "loading": "SkeletonText in each tile"
+  },
+  "gaps": [
+    "Carbon has no sparkline: a figure's history is drawn as a plain SVG line, not a Carbon Charts component"
+  ],
+  "confirmedBy": null,
+  "sample": {
+    "props": {
+      "figures": [
+        {
+          "label": "Median health",
+          "value": "72",
+          "change": "4 more than last month",
+          "trend": "up",
+          "history": [
+            {
+              "value": 64
+            },
+            {
+              "value": 66
+            },
+            {
+              "value": 67
+            },
+            {
+              "value": 68
+            },
+            {
+              "value": 70
+            },
+            {
+              "value": 72
+            }
+          ]
+        },
+        {
+          "label": "Accounts at risk",
+          "value": "7",
+          "change": "2 fewer than last quarter",
+          "trend": "down",
+          "history": [
+            {
+              "value": 10
+            },
+            {
+              "value": 9
+            },
+            {
+              "value": 9
+            },
+            {
+              "value": 8
+            },
+            {
+              "value": 9
+            },
+            {
+              "value": 7
+            }
+          ]
+        },
+        {
+          "label": "Renewals this quarter",
+          "value": "11",
+          "change": "The same as last quarter",
+          "trend": "flat",
+          "history": [
+            {
+              "value": 11
+            },
+            {
+              "value": 10
+            },
+            {
+              "value": 12
+            },
+            {
+              "value": 11
+            },
+            {
+              "value": 11
+            },
+            {
+              "value": 11
+            }
+          ]
+        },
+        {
+          "label": "Revenue at risk",
+          "value": "$184k",
+          "change": "$36k less than last quarter",
+          "trend": "down",
+          "history": [
+            {
+              "value": 240
+            },
+            {
+              "value": 232
+            },
+            {
+              "value": 226
+            },
+            {
+              "value": 220
+            },
+            {
+              "value": 214
+            },
+            {
+              "value": 184
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

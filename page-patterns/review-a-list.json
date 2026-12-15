@@ -1,0 +1,286 @@
+{
+  "id": "review-a-list",
+  "job": "Review a list of requests, narrow it, act on several and open one",
+  "title": "Review requests",
+  "slots": [
+    {
+      "slot": "page-title-region",
+      "area": "header",
+      "props": {
+        "title": "Requests",
+        "description": "Everything waiting for a decision",
+        "tabs": [
+          {
+            "id": "open",
+            "label": "Open"
+          },
+          {
+            "id": "closed",
+            "label": "Closed"
+          }
+        ],
+        "selectedTab": "open",
+        "primaryAction": "New request"
+      }
+    },
+    {
+      "slot": "page-banner",
+      "props": {
+        "kind": "warning",
+        "title": {
+          "$data": "notice.title"
+        },
+        "message": {
+          "$data": "notice.message"
+        }
+      }
+    },
+    {
+      "slot": "key-figures",
+      "props": {
+        "figures": {
+          "$data": "figures"
+        }
+      }
+    },
+    {
+      "slot": "filter-rail",
+      "area": "aside",
+      "props": {
+        "facets": {
+          "$data": "facets"
+        },
+        "applied": {
+          "$data": "applied"
+        },
+        "clear": "Clear filters"
+      }
+    },
+    {
+      "slot": "bulk-action-table",
+      "props": {
+        "title": "Requests",
+        "columns": [
+          {
+            "key": "title",
+            "label": "Request",
+            "sortable": true
+          },
+          {
+            "key": "owner",
+            "label": "Owner"
+          },
+          {
+            "key": "status",
+            "label": "Status"
+          },
+          {
+            "key": "updated",
+            "label": "Updated",
+            "sortable": true,
+            "align": "end"
+          }
+        ],
+        "rows": {
+          "$data": "requests"
+        },
+        "bulkActions": [
+          {
+            "label": "Approve",
+            "intent": "primary"
+          },
+          {
+            "label": "Reject",
+            "intent": "danger"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "detail-panel",
+      "props": {
+        "title": {
+          "$data": "selected.title"
+        },
+        "open": {
+          "$data": "selected.open"
+        }
+      },
+      "children": [
+        {
+          "slot": "inline-notice",
+          "props": {
+            "kind": "info",
+            "message": {
+              "$data": "selected.note"
+            }
+          }
+        },
+        {
+          "slot": "form-section",
+          "props": {
+            "title": "Decision",
+            "fields": [
+              {
+                "name": "decision",
+                "label": "Decision",
+                "kind": "select",
+                "required": true
+              },
+              {
+                "name": "reason",
+                "label": "Reason",
+                "kind": "textarea"
+              }
+            ],
+            "submit": "Save decision"
+          }
+        }
+      ]
+    },
+    {
+      "slot": "confirm-dialog",
+      "props": {
+        "title": "Reject the chosen requests?",
+        "message": {
+          "$data": "confirm.message"
+        },
+        "confirm": "Reject requests",
+        "cancel": "Keep them",
+        "danger": true,
+        "open": {
+          "$data": "confirm.open"
+        }
+      }
+    }
+  ],
+  "sampleData": {
+    "notice": {
+      "title": "Two requests are past due",
+      "message": "Cobalt Labs and Mesa Family Clinic renew this month. Decide on their requests today or hand them to someone who can."
+    },
+    "figures": [
+      {
+        "label": "Waiting for a decision",
+        "value": "6",
+        "change": "2 more than last week",
+        "trend": "up"
+      },
+      {
+        "label": "Past due",
+        "value": "2",
+        "change": "The same as last week",
+        "trend": "flat"
+      },
+      {
+        "label": "Decided this month",
+        "value": "14",
+        "change": "3 more than last month",
+        "trend": "up"
+      }
+    ],
+    "facets": [
+      {
+        "id": "status",
+        "label": "Status",
+        "options": [
+          {
+            "value": "past-due",
+            "label": "Past due",
+            "count": 2
+          },
+          {
+            "value": "waiting",
+            "label": "Waiting",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "owner",
+        "label": "Owner",
+        "options": [
+          {
+            "value": "sam",
+            "label": "Sam Rivera",
+            "count": 2
+          },
+          {
+            "value": "alex",
+            "label": "Alex Kim",
+            "count": 2
+          },
+          {
+            "value": "dana",
+            "label": "Dana Ortiz",
+            "count": 1
+          },
+          {
+            "value": "priya",
+            "label": "Priya Shah",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "applied": [
+      {
+        "facet": "status",
+        "value": "past-due"
+      }
+    ],
+    "requests": [
+      {
+        "id": "q1",
+        "title": "Cobalt Labs: hold the price for a year",
+        "owner": "Alex Kim",
+        "status": "Past due",
+        "updated": "2026-12-02"
+      },
+      {
+        "id": "q2",
+        "title": "Mesa Family Clinic: credit for two outages",
+        "owner": "Alex Kim",
+        "status": "Past due",
+        "updated": "2026-12-01"
+      },
+      {
+        "id": "q3",
+        "title": "Juniper Physio: fewer seats at renewal",
+        "owner": "Priya Shah",
+        "status": "Waiting",
+        "updated": "2026-12-05"
+      },
+      {
+        "id": "q4",
+        "title": "Brightside Dental: add a second location",
+        "owner": "Sam Rivera",
+        "status": "Waiting",
+        "updated": "2026-12-06"
+      },
+      {
+        "id": "q5",
+        "title": "Northwind Vision: move the renewal call",
+        "owner": "Sam Rivera",
+        "status": "Waiting",
+        "updated": "2026-12-07"
+      },
+      {
+        "id": "q6",
+        "title": "Harbor Pediatrics: trial of the reporting add-on",
+        "owner": "Dana Ortiz",
+        "status": "Waiting",
+        "updated": "2026-12-08"
+      }
+    ],
+    "selected": {
+      "title": "Cobalt Labs: hold the price for a year",
+      "open": true,
+      "note": "Cobalt Labs renews on December 20; their champion left in November."
+    },
+    "confirm": {
+      "message": "Rejected requests go back to their owners with your reason.",
+      "open": false
+    }
+  }
+}

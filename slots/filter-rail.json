@@ -1,0 +1,97 @@
+{
+  "slot": "filter-rail",
+  "components": [
+    {
+      "name": "FormGroup",
+      "import": "@carbon/react"
+    },
+    {
+      "name": "Checkbox",
+      "import": "@carbon/react"
+    },
+    {
+      "name": "Tag",
+      "import": "@carbon/react"
+    },
+    {
+      "name": "Button",
+      "import": "@carbon/react"
+    }
+  ],
+  "props": {
+    "facets": "One FormGroup per facet (legendText = label), one Checkbox per option (labelText = \"label (count)\", id from facet and value)",
+    "applied": "Checked state of each Checkbox, and a Tag type=\"gray\" filter per applied value above the groups",
+    "clear": "Button kind=\"ghost\" size=\"sm\" \"Clear filters\""
+  },
+  "states": {
+    "default": "The groups, nothing checked",
+    "selected": "Checked boxes and their filter Tags; \"2 filters on\" in an aria-live=\"polite\" line",
+    "empty": "A facet with no options is left out; with none, the rail says \"No filters for this list\""
+  },
+  "gaps": [],
+  "confirmedBy": null,
+  "sample": {
+    "props": {
+      "facets": [
+        {
+          "id": "status",
+          "label": "Status",
+          "options": [
+            {
+              "value": "at-risk",
+              "label": "At risk",
+              "count": 2
+            },
+            {
+              "value": "watch",
+              "label": "Watch",
+              "count": 2
+            },
+            {
+              "value": "healthy",
+              "label": "Healthy",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": "owner",
+          "label": "Owner",
+          "options": [
+            {
+              "value": "sam",
+              "label": "Sam Rivera",
+              "count": 2
+            },
+            {
+              "value": "alex",
+              "label": "Alex Kim",
+              "count": 2
+            },
+            {
+              "value": "dana",
+              "label": "Dana Ortiz",
+              "count": 1
+            },
+            {
+              "value": "priya",
+              "label": "Priya Shah",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "applied": [
+        {
+          "facet": "status",
+          "value": "at-risk"
+        },
+        {
+          "facet": "owner",
+          "value": "alex"
+        }
+      ],
+      "clear": "Clear filters"
+    }
+  }
+}

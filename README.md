@@ -3,7 +3,7 @@
 The Clean Carbon design system: Carbon's components with a restyled token layer. This repository is written by a script from the design system's sources. **Do not edit it by hand**; changes made here are overwritten.
 
 - Follows Harmonic design system **version 1** (core release 1.0).
-- Source stamp: `78f012837825`.
+- Source stamp: `a2c12e4a1ed7`.
 
 ## What is here
 
@@ -15,6 +15,10 @@ The Clean Carbon design system: Carbon's components with a restyled token layer.
 | `scss/` | The token sources and type roles. |
 | `harmonic/` | The pinned Harmonic version and the map from its tokens to these. |
 | `rules/components.json` | The Carbon components a page may use. |
+| `slots/` | 21 slots (the larger blocks), with sample content. |
+| `page-patterns/` | 2 page patterns, with sample data. |
+| `reference-patterns/` | 12 worked examples with code. |
+| `versions.json` | The exact package versions (Carbon 1.121.0). |
 | `examples/` | A small example page. |
 
 ## Use

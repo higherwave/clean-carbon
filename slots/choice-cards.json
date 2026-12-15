@@ -1,0 +1,48 @@
+{
+  "slot": "choice-cards",
+  "components": [
+    {
+      "name": "TileGroup",
+      "import": "@carbon/react"
+    },
+    {
+      "name": "RadioTile",
+      "import": "@carbon/react"
+    }
+  ],
+  "props": {
+    "label": "TileGroup legend",
+    "options": "One RadioTile per option: id -> value and id, title and description inside",
+    "selected": "TileGroup valueSelected"
+  },
+  "states": {
+    "default": "The tiles, none chosen",
+    "selected": "The chosen RadioTile checked",
+    "disabled": "TileGroup disabled"
+  },
+  "gaps": [],
+  "confirmedBy": null,
+  "sample": {
+    "props": {
+      "label": "How should we follow up with Cobalt Labs?",
+      "options": [
+        {
+          "id": "call",
+          "title": "Book a call",
+          "description": "The owner calls this week and logs what they hear."
+        },
+        {
+          "id": "email",
+          "title": "Send the renewal pack",
+          "description": "An email with the plan options and a reply-by date."
+        },
+        {
+          "id": "wait",
+          "title": "Wait for the fix",
+          "description": "Hold until the outage fix ships, then follow up."
+        }
+      ],
+      "selected": "call"
+    }
+  }
+}
