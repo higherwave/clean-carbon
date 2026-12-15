@@ -20,7 +20,7 @@ Read this before drawing anything. Everything you make is checked against these 
 - `tokens/clean-carbon.css`: the compiled tokens, light and dark. `tokens/tokens.json`: the same as a list.
 - `scss/`: the sources of those tokens, including the type roles in `scss/tokens.scss`.
 - `harmonic/`: the released design system version these tokens follow.
-- `slots/`: 21 slots, each with the Carbon components that fill it, its rules and sample content.
+- `slots/`: 23 slots, each with the Carbon components that fill it, its rules and sample content.
 - `page-patterns/`: 2 page patterns built from slots, with sample data.
 - `reference-patterns/`: 12 worked examples with code, from pages the app already has.
 - `versions.json`: the exact versions of Carbon, React and the font that the app runs. Build with these.

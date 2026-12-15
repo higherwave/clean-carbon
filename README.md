@@ -15,7 +15,7 @@ The Clean Carbon design system: Carbon's components with a restyled token layer.
 | `scss/` | The token sources and type roles. |
 | `harmonic/` | The pinned Harmonic version and the map from its tokens to these. |
 | `rules/components.json` | The Carbon components a page may use. |
-| `slots/` | 21 slots (the larger blocks), with sample content. |
+| `slots/` | 23 slots (the larger blocks), with sample content. |
 | `page-patterns/` | 2 page patterns, with sample data. |
 | `reference-patterns/` | 12 worked examples with code. |
 | `versions.json` | The exact package versions (Carbon 1.121.0). |

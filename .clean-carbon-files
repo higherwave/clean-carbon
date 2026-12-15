@@ -42,7 +42,9 @@ slots/page-title-region.json
 slots/part-of-whole.json
 slots/people-and-roles.json
 slots/setup-wizard.json
+slots/side-nav.json
 slots/status-card-grid.json
+slots/step-card.json
 slots/trend-over-time.json
 tokens/clean-carbon.css
 tokens/tokens.json
