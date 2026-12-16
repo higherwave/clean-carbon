@@ -10,7 +10,8 @@ where the team reviews it. Read `DESIGN-BRIEF.md` first; every rule there is che
    `list_slots` and `get_slot` for the larger blocks, `search_patterns` for worked examples. Build from what they give: Carbon components only,
    tokens (`var(--at-*)`) and type roles (`@include tokens.role('name')` from `src/scss/tokens.scss`) only. Say what has no slot.
 3. Replace `src/App.tsx` and `src/App.module.scss` with the design. Sample content only: made-up names, companies and numbers.
-4. `validate_page` on each file, then `npm run check`, until both pass. `npm run dev` to look at it.
+4. `validate_page` on each file, then `npm run check`, until both pass. `npm run dev` to look at it, in light and dark: `src/main.tsx` follows
+   the viewer's light or dark preference (Harmonic's Dark view mode asks for dark the same way), so keep that and use tokens that work in both.
 5. Publish: `npm run publish:design -- --name "<design name>" --note "<what it is>"`. For the next version of the same design:
    `npm run publish:design -- --design <id> --note "<what changed>"` (the id is printed after the first publish, and is in the design's address).
    It needs `HARMONIC_URL` and `HARMONIC_PUBLISH_TOKEN` in `.env.local` (see `.env.example`); the token is the designer's own.
