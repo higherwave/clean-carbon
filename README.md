@@ -20,6 +20,7 @@ The Clean Carbon design system: Carbon's components with a restyled token layer.
 | `reference-patterns/` | 12 worked examples with code. |
 | `versions.json` | The exact package versions (Carbon 1.121.0). |
 | `examples/` | A small example page. |
+| `starter/` | A Vite + React project on Clean Carbon to build a design in, check it and publish it to Harmonic's Current work (see its README). |
 
 ## Use
 

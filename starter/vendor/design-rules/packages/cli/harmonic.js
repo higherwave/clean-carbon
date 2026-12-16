@@ -1,0 +1,215 @@
+// The two things a repo does with Harmonic (step 3, task 5), with a repo token an owner made in Harmonic:
+//
+//   design-rules pull     download this workspace's rule pack (its design system's pack, with the modes set in Harmonic in the profile), verify it,
+//                         and write it into the pack folder, to commit. The rules reach a repo as a committed copy: CI never fetches them.
+//   design-rules report   run the check as `check` does, print it, and send the results (the --json output: rule ids, file paths, line numbers,
+//                         modes and counts; never a message or a line of code) with where it ran. The exit code is the check's own: a failed
+//                         send is reported and never changes it.
+//
+// Settings: HARMONIC_URL (or --url) is the Harmonic address; DESIGN_RULES_TOKEN is the repo token (a secret, never a flag, so it stays out of logs
+// and shell history). Without a token, report only checks and says nothing was sent. In GitHub Actions the branch, commit and pull request come
+// from the run; --branch, --commit and --pr set them anywhere else.
+import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { join, relative, resolve, sep } from 'node:path';
+import { verifyPack, writePack } from '@higherwave/design-rules/pack';
+import { loadAppConfig } from '@higherwave/design-rules/config';
+export class HarmonicError extends Error {
+}
+function address(flags, env) {
+    const url = (typeof flags.url === 'string' ? flags.url : env.HARMONIC_URL)?.replace(/\/+$/, '');
+    if (!url)
+        throw new HarmonicError('no Harmonic address: set HARMONIC_URL or pass --url');
+    if (!/^https:\/\//.test(url) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(url))
+        throw new HarmonicError('the Harmonic address must start with https://');
+    return url;
+}
+/** What Harmonic answered when it refused, in its own words when it gave them. */
+async function refusal(res) {
+    const body = await res.text().catch(() => '');
+    try {
+        const msg = JSON.parse(body)?.error?.message;
+        if (typeof msg === 'string')
+            return `${msg} (${res.status})`;
+    }
+    catch { /* not JSON */ }
+    return `Harmonic answered ${res.status}`;
+}
+export async function pull(cwd, flags, env, fetchFn) {
+    const token = env.DESIGN_RULES_TOKEN;
+    if (!token)
+        throw new HarmonicError('no repo token: set DESIGN_RULES_TOKEN (an owner makes one in Harmonic)');
+    const url = address(flags, env);
+    const { packDir } = loadAppConfig(cwd, { config: flags.config, pack: flags.pack });
+    if (!packDir)
+        throw new HarmonicError('no pack folder: pass --pack <dir> or set "pack" in design-rules.config.json (design-rules init does)');
+    const res = await fetchFn(`${url}/api/v1/timbre/ci/pack`, { headers: { authorization: `Bearer ${token}` } });
+    if (!res.ok)
+        throw new HarmonicError(`could not download the pack: ${await refusal(res)}`);
+    const got = JSON.parse(await res.text());
+    const problems = verifyPack(got.manifest, got.files);
+    if (problems.length)
+        throw new HarmonicError(`the downloaded pack is not sound, nothing was written:\n${problems.map((p) => `  ${p}`).join('\n')}`);
+    // The pack folder becomes exactly what was downloaded: a mapping or pattern Harmonic dropped must not linger.
+    if (existsSync(packDir))
+        rmSync(packDir, { recursive: true, force: true });
+    const written = writePack(packDir, got.files, { name: got.manifest.name, version: got.manifest.version, ...(got.manifest.source ? { source: got.manifest.source } : {}) });
+    if (written.id !== got.manifest.id)
+        throw new HarmonicError('the pack written does not match the one downloaded');
+    const profile = JSON.parse(got.files['profile.json']);
+    const modes = Object.values((profile.rules ?? {}));
+    const count = (m) => modes.filter((x) => (m === 'enforce' ? x === 'enforce' || x === 'error' : x === m)).length;
+    return {
+        code: 0,
+        out: `Wrote ${got.manifest.name} ${got.manifest.version} (pack ${got.manifest.id.slice(0, 12)}): ${Object.keys(got.files).length} files.\nRules: ${count('enforce')} enforced, ${count('warn')} warned, ${count('off')} off.\nCommit the pack folder; CI checks against the committed copy.`,
+    };
+}
+/** Where the run happened: flags first, then GitHub Actions' own settings and event. */
+export function runInfo(flags, env) {
+    let event = null;
+    try {
+        if (env.GITHUB_EVENT_PATH)
+            event = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8'));
+    }
+    catch { /* no event file */ }
+    const pr = typeof flags.pr === 'string' ? Number(flags.pr) : Number(event?.pull_request?.number ?? env.GITHUB_REF?.match(/^refs\/pull\/(\d+)\//)?.[1] ?? NaN);
+    const commit = typeof flags.commit === 'string' ? flags.commit : event?.pull_request?.head?.sha ?? env.GITHUB_SHA ?? null;
+    const branch = typeof flags.branch === 'string' ? flags.branch : env.GITHUB_HEAD_REF || env.GITHUB_REF_NAME || null;
+    return { branch: branch || null, commit: commit && /^[0-9a-f]{7,64}$/.test(commit) ? commit : null, pullRequest: Number.isInteger(pr) && pr > 0 ? pr : null };
+}
+/** Sends one check's --json output. Answers a line to print; never throws for a failed send. */
+export async function send(results, flags, env, fetchFn) {
+    const token = env.DESIGN_RULES_TOKEN;
+    if (!token)
+        return 'Results not sent to Harmonic: no DESIGN_RULES_TOKEN.';
+    let url;
+    try {
+        url = address(flags, env);
+    }
+    catch (err) {
+        return `Results not sent to Harmonic: ${err.message}.`;
+    }
+    try {
+        const res = await fetchFn(`${url}/api/v1/timbre/ci/results`, {
+            method: 'POST',
+            headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+            body: JSON.stringify({ run: runInfo(flags, env), results }),
+        });
+        return res.ok ? 'Results sent to Harmonic.' : `Results not sent to Harmonic: ${await refusal(res)}.`;
+    }
+    catch (err) {
+        return `Results not sent to Harmonic: ${err.message}.`;
+    }
+}
+// ---- design-rules publish (Harmonic Current work, slice 4) ----------------------------------------------------------------------------------
+//
+//   design-rules publish <folder> --name "<design>"        a new design in Current work, from a built static folder (index.html at its top)
+//   design-rules publish <folder> --design <id>            a new version of a design that is there already
+//     --note "<what changed>"  --harmonic-version <n> (default: the latest released)  --no-check (skip the rendered check)  --url <address>
+//
+// Settings: HARMONIC_URL (or --url) and HARMONIC_PUBLISH_TOKEN, a person's own publish token made in Harmonic under Current work (a secret, never
+// a flag). The version is that person's. Harmonic scans the files for personal data and checks the page in its browser; both warn and never
+// block, so the exit code is 0 once the version is up, whatever they found, and 2 when it could not be published.
+export const PUBLISH_LIMIT_BYTES = 4 * 1024 * 1024;
+export const PUBLISH_LIMIT_FILES = 500;
+const TYPES = {
+    '.html': 'text/html', '.htm': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.map': 'application/json',
+    '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon',
+    '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf', '.txt': 'text/plain',
+};
+const KIND_WORDS = { email: ['email address', 'email addresses'], phone: ['phone number', 'phone numbers'], 'card-number': ['card number', 'card numbers'], secret: ['key or secret', 'keys or secrets'] };
+/** The files of a built folder, as paths inside it. Hidden files and folders (.DS_Store, .git) are left out, as Harmonic would. */
+export function folderFiles(dir) {
+    const out = [];
+    const walk = (d) => {
+        for (const name of readdirSync(d).sort()) {
+            if (name.startsWith('.'))
+                continue;
+            const full = join(d, name);
+            const st = statSync(full);
+            if (st.isDirectory())
+                walk(full);
+            else if (st.isFile())
+                out.push({ path: relative(dir, full).split(sep).join('/'), bytes: st.size });
+        }
+    };
+    walk(dir);
+    return out;
+}
+export async function publish(cwd, folder, flags, env, fetchFn) {
+    const token = env.HARMONIC_PUBLISH_TOKEN;
+    if (!token)
+        throw new HarmonicError('no publish token: set HARMONIC_PUBLISH_TOKEN (make your own in Harmonic, under Current work)');
+    const url = address(flags, env);
+    if (!folder)
+        throw new HarmonicError('say which folder to publish: design-rules publish <folder> --name "<design>"');
+    const name = typeof flags.name === 'string' ? flags.name.trim() : '';
+    const design = typeof flags.design === 'string' ? flags.design.trim() : '';
+    if (!name === !design)
+        throw new HarmonicError('give either --name "<new design>" or --design <id> of one already in Current work');
+    if (name.length > 160)
+        throw new HarmonicError('keep the name to 160 characters');
+    if (design && !/^[0-9a-f-]{36}$/i.test(design))
+        throw new HarmonicError('--design takes the id from the design\'s address in Harmonic');
+    const note = typeof flags.note === 'string' ? flags.note.trim() : '';
+    if (note.length > 500)
+        throw new HarmonicError('keep the note to 500 characters');
+    const pin = typeof flags['harmonic-version'] === 'string' ? flags['harmonic-version'] : '';
+    if (pin && !/^[1-9]\d*$/.test(pin))
+        throw new HarmonicError('--harmonic-version is the number of a released design system version');
+    const dir = resolve(cwd, folder);
+    if (!existsSync(dir) || !statSync(dir).isDirectory())
+        throw new HarmonicError(`${folder} is not a folder`);
+    const files = folderFiles(dir);
+    if (!files.some((f) => f.path === 'index.html'))
+        throw new HarmonicError(`${folder} needs an index.html at its top (publish the built folder, for example dist)`);
+    const odd = files.filter((f) => !TYPES[f.path.slice(f.path.lastIndexOf('.')).toLowerCase()]);
+    if (odd.length)
+        throw new HarmonicError(`only the files of a built web page can be published; not: ${odd.slice(0, 5).map((f) => f.path).join(', ')}${odd.length > 5 ? ` and ${odd.length - 5} more` : ''}`);
+    const total = files.reduce((n, f) => n + f.bytes, 0);
+    if (files.length > PUBLISH_LIMIT_FILES)
+        throw new HarmonicError(`a version can hold up to ${PUBLISH_LIMIT_FILES} files; this folder has ${files.length}`);
+    if (total > PUBLISH_LIMIT_BYTES)
+        throw new HarmonicError(`a version can be up to 4 MB; this folder is ${(total / 1024 / 1024).toFixed(1)} MB`);
+    const form = new FormData();
+    if (name)
+        form.append('name', name);
+    if (note)
+        form.append('note', note);
+    if (pin)
+        form.append('harmonic_version', pin);
+    for (const f of files) {
+        const type = TYPES[f.path.slice(f.path.lastIndexOf('.')).toLowerCase()];
+        form.append(`file:${f.path}`, new Blob([readFileSync(join(dir, f.path))], { type }), f.path.split('/').pop());
+    }
+    const lines = ['Current work is for sample content. Do not publish customer or confidential data.'];
+    const res = await fetchFn(`${url}/api/v1/current-work/designs${design ? `/${design}/versions` : ''}`, { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: form });
+    if (!res.ok)
+        throw new HarmonicError(`not published: ${await refusal(res)}`);
+    const got = JSON.parse(await res.text());
+    const v = got.design.versions[0];
+    lines.push(`Published ${got.design.name}, version ${v.number} (${files.length} files, ${(total / 1024).toFixed(0)} KB).`);
+    if (got.skipped?.length)
+        lines.push(`Left out: ${got.skipped.join(', ')}.`);
+    for (const f of v.dataFlags ?? []) {
+        const [one, many] = KIND_WORDS[f.kind] ?? [f.kind, f.kind];
+        lines.push(`Warning: ${f.count} ${f.count === 1 ? one : many} in ${f.path}. Replace with sample content before you share it.`);
+    }
+    if (flags['no-check'] !== true) {
+        const c = await fetchFn(`${url}/api/v1/current-work/versions/${v.id}/check`, { method: 'POST', headers: { authorization: `Bearer ${token}` } });
+        if (c.ok) {
+            const r = JSON.parse(await c.text());
+            lines.push(`Check: score ${r.score}, ${r.errors} ${r.errors === 1 ? 'error' : 'errors'}, ${r.warnings} ${r.warnings === 1 ? 'warning' : 'warnings'}.`);
+            for (const f of r.findings.filter((x) => x.severity !== 'pass').slice(0, 8))
+                lines.push(`  ${f.severity}  ${f.title ?? f.rule}${f.count > 1 ? ` (${f.count})` : ''}`);
+            if (r.errors)
+                lines.push('Fix the errors before review; moving it to review with errors asks for a confirmation.');
+        }
+        else {
+            lines.push(`Not checked: ${await refusal(c)}. Check it from its page in Harmonic.`);
+        }
+    }
+    lines.push(`Open it: ${url}/timbre/work/${got.design.id}`);
+    if (!design)
+        lines.push(`Next versions: design-rules publish ${folder} --design ${got.design.id} --note "<what changed>"`);
+    return { code: 0, out: lines.join('\n') };
+}

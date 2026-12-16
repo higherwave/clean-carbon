@@ -1,0 +1,164 @@
+{
+  "format": 1,
+  "name": "Clean Carbon (Signal Flow)",
+  "version": "dev-ec51e6c",
+  "id": "350ed0bab5586dd65116171a809c773c3f392087ad577bdfb5887ad8bcad6855",
+  "source": {
+    "repo": "higherwave/design-system-mcp",
+    "commit": "ec51e6c2cf0c2ef9a8cfa8b9540baefdbd921752"
+  },
+  "files": {
+    "components.json": {
+      "sha256": "fe4428594a354ceb620826cc2f7ab91881b2578ce697d39048a658b829b1356d",
+      "bytes": 10783
+    },
+    "mappings/bulk-action-table.json": {
+      "sha256": "3b70104adfaaf50e5ec7c6bf42f55c9e4fddfa8ac3c4d5503767a7b81ced9149",
+      "bytes": 2451
+    },
+    "mappings/choice-cards.json": {
+      "sha256": "038caa50c05056850c7e51d5274ba79407c307f6a742536a5bc399e4a65a9705",
+      "bytes": 563
+    },
+    "mappings/compare-categories.json": {
+      "sha256": "a49467e568e41a59b63a6c2f9bb5fc485227be184fef44ac9d23addd462cf397",
+      "bytes": 2689
+    },
+    "mappings/confirm-dialog.json": {
+      "sha256": "a51ecb578b251a098d08ac73f528a779bc6cd738c46c3117dc4714848d6d1d6e",
+      "bytes": 651
+    },
+    "mappings/data-table.json": {
+      "sha256": "3234a193461064cbb4fcaf116844255a02b36cc69602afedc93864693200e6bf",
+      "bytes": 2063
+    },
+    "mappings/detail-panel.json": {
+      "sha256": "3f53ed0eb6b500951f6bd75a5be8b742339a1d6bbdfdc309fc224b13b2b84698",
+      "bytes": 555
+    },
+    "mappings/edit-bar.json": {
+      "sha256": "3677888ed03cb9324403dae2da8d78cd503b07eb3172cf4943f73399d179f493",
+      "bytes": 849
+    },
+    "mappings/empty-state.json": {
+      "sha256": "1507aa342e010ba6a7c5e38896d3ce906fed44910cae1c8ac1b9115ede423427",
+      "bytes": 549
+    },
+    "mappings/expandable-table.json": {
+      "sha256": "859cfbf3c49ea5f811841484755075ed5e9270bf2ccdde338717018689b8be36",
+      "bytes": 2130
+    },
+    "mappings/filter-rail.json": {
+      "sha256": "c728c1f51b8e3738e909e700233ca92226e79f7b5633c65ed05c8544a872dc9a",
+      "bytes": 986
+    },
+    "mappings/form-section.json": {
+      "sha256": "b8d2c0e01322221329e95d014839f8fc02084e72e571081cc3a6566585e94db6",
+      "bytes": 1732
+    },
+    "mappings/inline-notice.json": {
+      "sha256": "0de75c3db31a83f090c1d368d9da8dc375a21712578cc99b04c14af520bdeddc",
+      "bytes": 433
+    },
+    "mappings/key-figures.json": {
+      "sha256": "af99540b5a6874ec919a8d8ddfd059e4dc7a4571aecef56ff31705c77ef3139f",
+      "bytes": 847
+    },
+    "mappings/loading-skeleton.json": {
+      "sha256": "cb5d8b70070000a783b586432e4f4c4833d0722d3d341557a407949c88721c45",
+      "bytes": 857
+    },
+    "mappings/page-banner.json": {
+      "sha256": "d6a4aaab15db46b823f837d5d293bee8978c45601a328e862322c10c6f7792d1",
+      "bytes": 532
+    },
+    "mappings/page-title-region.json": {
+      "sha256": "46f88cd46dc0d91e29ac0bc37583f7d261b0de8814778fb0fe05a823fcb1412e",
+      "bytes": 1089
+    },
+    "mappings/part-of-whole.json": {
+      "sha256": "80efa6ab9a3a93835e0a1abd37d3aa7bf81a12089c5065e7f98bf98d420596f5",
+      "bytes": 2361
+    },
+    "mappings/people-and-roles.json": {
+      "sha256": "c58ba7048abbe6e0d449c9b6be9bd28f732b75fccd5db45fa9a99c8c0492ccad",
+      "bytes": 1802
+    },
+    "mappings/setup-wizard.json": {
+      "sha256": "481650ee0bf0811bb4f98ad112c7117b9bb6ecc3a48f597a1af80f3b66d865eb",
+      "bytes": 1006
+    },
+    "mappings/side-nav.json": {
+      "sha256": "ad029e0b5ed5fbc2474fbaf376af1cc92a5a71c9de3e7e640eb6b880f3f00518",
+      "bytes": 934
+    },
+    "mappings/status-card-grid.json": {
+      "sha256": "c8d2b47bd9a11200c831d1b1e295a361d1fceaac856c46cf584ae9901391b3f5",
+      "bytes": 982
+    },
+    "mappings/step-card.json": {
+      "sha256": "5fb31a7a18d2bbf995d8472a34039ea50c1a8887d26730e3904e50c523a62b74",
+      "bytes": 1316
+    },
+    "mappings/trend-over-time.json": {
+      "sha256": "3eb9b675ffe72f7227aba8548947973e054c55b06bd8a31061cd9347e9062be0",
+      "bytes": 2603
+    },
+    "patterns/carbon-smoke-test.json": {
+      "sha256": "b9aafef3a2f96ab0df3e5b1b2b8f6b9bce90d406eb4c89bda4d9dc9632c5bc3f",
+      "bytes": 1080
+    },
+    "patterns/signal-flow-agent-step-card.json": {
+      "sha256": "ee80bfffd0aa438c0dd3de81809c192e20dff02429bbab6bb074f6903bf41526",
+      "bytes": 1416
+    },
+    "patterns/signal-flow-app-shell.json": {
+      "sha256": "3f31aa24f2f9b6b646dfb8d8f03ce7e91333a09bcdd43c2df1c257d82bfcbc30",
+      "bytes": 1495
+    },
+    "patterns/signal-flow-journey-map.json": {
+      "sha256": "4de363aa52c23f240acc4eb89db7a232ca93f61026a0aac45533787ad37e583c",
+      "bytes": 1116
+    },
+    "patterns/signal-flow-platform-matrix.json": {
+      "sha256": "ff33021330c0915de31249e7c4492a28d01936fab7b8881ed167325eb5a50801",
+      "bytes": 1255
+    },
+    "patterns/signal-flow-priority-matrix.json": {
+      "sha256": "dd7bbe24bf70e8a3c6672647cf15ca85d5370202f1f5ca1d543ffea24b526cd1",
+      "bytes": 1320
+    },
+    "patterns/signal-flow-project-cards.json": {
+      "sha256": "a790d069758c7cb5688bb92d5eae3168649ba4a4c77bc0c0c9d3f991ba6f2721",
+      "bytes": 1304
+    },
+    "patterns/signal-flow-right-panel.json": {
+      "sha256": "1e590447e10dbd6c127e8ee4f1fea7b67f759a31f0d5f0862d6b44bb9339745d",
+      "bytes": 1537
+    },
+    "patterns/signal-flow-story-board.json": {
+      "sha256": "0bcf47da70d37d2756dcf4f12db92cb0e379a05235ed88f11c99dfb9b8cec80c",
+      "bytes": 2841
+    },
+    "patterns/signal-flow-transcripts.json": {
+      "sha256": "e967083c522bee5b98897c1c454505820d6fad7297e8e3fa56580fbdb5b73cf3",
+      "bytes": 1298
+    },
+    "patterns/signal-flow-wizard.json": {
+      "sha256": "bfc70c0e1ae2a026dcc951714862e83fe75351e0d8b3d0397e11c4cf25aadb97",
+      "bytes": 1307
+    },
+    "patterns/supply-chain-flow.json": {
+      "sha256": "1394f4d2bfab94cff039358736206efabed7057768aa8857895b2caf04c3ff6e",
+      "bytes": 829
+    },
+    "profile.json": {
+      "sha256": "f9cfde3aad244604288c74aee946ac42e4ad097f47fd638340f27e4db1930174",
+      "bytes": 581
+    },
+    "tokens.json": {
+      "sha256": "90530726af964357d296f67c268049dff0102ef9c36f1d386f37be73ee5953ff",
+      "bytes": 31788
+    }
+  }
+}

@@ -1,0 +1,578 @@
+// Airtable design tokens (DESIGN.md), applied on top of Carbon's
+// component/architecture layer. Every hex value in this system lives here,
+// exactly once, as a named custom property — component code (and the
+// design-system-mcp validator) only ever sees `var(--at-*)` /
+// `var(--cds-*)` references, never a literal hex. Imported once, globally,
+// via index.scss.
+//
+// Mapping notes (fine-tune later per the DESIGN.md iteration guide):
+// - Carbon's own --cds-* tokens are re-pointed at the matching --at-*
+//   token wherever a direct match exists, so every Carbon component
+//   (Tile, Tag, DataTable, Tabs, Button…) picks up the palette without
+//   per-component overrides.
+// - Typography roles (tokens.scss's role() mixin) map DESIGN.md's type
+//   scale onto this app's existing text hierarchy.
+// - `rounded.pill` is reserved for the pricing sub-system per DESIGN.md's
+//   Don'ts — this app uses `rounded.md`/`rounded.sm` for tags/tabs instead
+//   of Carbon's default pill shapes.
+
+@use './repoints';
+@use './tokens' as tokens;
+
+:root, [data-theme='light'] {
+  // -- Color ---------------------------------------------------------
+  // From Harmonic (2026-12-10): the tokens in this block come from the pinned Harmonic version (harmonic/version.json) through harmonic/theme-map.json.
+  // Change them in Harmonic and run npm run theme:sync, never here. Earlier palette (the Airtable greys, dark-grey buttons): docs/STYLE-CHANGES.md.
+  // harmonic:begin: written by npm run theme:sync from Harmonic version 1 (core 1.0), through harmonic/theme-map.json. Do not edit by hand.
+  --at-canvas: #ffffff; // background
+  --at-ink: #0f172a; // foreground
+  --at-muted: #475569; // muted-foreground
+  --at-primary: #2563eb; // primary
+  --at-on-primary: #ffffff; // primary-foreground
+  --at-link: #2563eb; // primary
+  --at-surface-hover: #f1f5f9; // accent
+  --at-hairline: #e2e8f0; // border
+  --at-border-strong: #7d8ba0; // input-border
+  --at-success: #198038; // status-good
+  --at-font-text: 'Inter Variable', Inter, system-ui, sans-serif; // font-sans
+  --at-font-display: 'Inter Variable', Inter, system-ui, sans-serif; // font-sans
+  --at-radius-md: 12px; // radius
+  // harmonic:end
+
+  // Signal Flow's own tokens, hand-set to sit with the version: Tailwind slate steps for the neutrals, blue 700 for pressed and hover.
+  --at-primary-active: #1d4ed8;
+  --at-body: #334155;
+  --at-surface-soft: #f8fafc;
+  --at-surface-strong: #e2e8f0;
+  --at-surface-footer: #e2e8f0; // the grey band at the foot of every screen, as on the landing page
+  --at-surface-dark: #1e293b; // the dark panels (tour card, task panel) and the left menu: slate 800 (it was the primary fill until the primary became blue)
+  --at-surface-dark-elevated: #334155;
+  --at-signature-coral: #aa2d00;
+  --at-signature-forest: #0a2e0e;
+  --at-signature-cream: #f5e9d4;
+  --at-signature-peach: #fcab79;
+  --at-signature-mint: #a8d8c4;
+  --at-signature-yellow: #f4d35e;
+  --at-signature-mustard: #d9a441;
+  --at-on-dark: #ffffff;
+  --at-link-active: #1d4ed8;
+  --at-info: #1d4ed8;
+  --at-info-border: #3b82f6;
+  --at-success-border: #39bf45;
+
+  // -- Radius ----------------------------------------------------------
+  --at-radius-xs: 2px;
+  --at-radius-sm: 6px;
+  --at-radius-lg: 12px;
+  --at-radius-pill: 9999px; // pricing sub-system only — do not use elsewhere
+  --at-radius-full: 9999px; // circular avatars / icon buttons
+
+  // -- Spacing (4px base) ----------------------------------------------
+  --at-space-xxs: 4px;
+  --at-space-xs: 8px;
+  --at-space-sm: 12px;
+  --at-space-md: 16px;
+  --at-space-lg: 24px;
+  --at-space-xl: 32px;
+  --at-space-xxl: 48px;
+  --at-space-section: 96px;
+
+  // -- Layers and rings ---------------------------------------------------
+  // Stacking order for what this app draws. Carbon's own dialogs and menus sit far above (6000 and up), so these never cover them.
+  --at-z-raised: 1; // a chip or menu on a card, above the card's own link
+  --at-z-bar: 2; // the slim bar naming the project
+  --at-z-header: 3; // the app bar
+  --at-z-banner: 4; // the spend alert, above the app bar
+  --at-z-menu: 4; // the app menu, which opens over the page: above the app bar and the project bar
+  --at-z-tour: 5; // the guided tour's spotlight and step card, above the app bars
+  // A one-pixel ring drawn with box-shadow, so it takes no space: at rest, selected, and a drop target.
+  --at-ring: 0 0 0 1px var(--at-hairline);
+  --at-ring-strong: 0 0 0 1px var(--at-border-strong);
+  --at-ring-ink-inset: inset 0 0 0 1px var(--at-ink);
+
+  // -- Type ------------------------------------------------------------
+  // Inter, self-hosted (@fontsource-variable/inter, loaded in main.tsx), is the face on every platform. DESIGN.md names it as the closest
+  // open substitute for Airtable's licensed Haas faces. The optical-size axis gives large text the tighter Display cut on its own, so
+  // one family serves both tokens. The system faces are only the fallback while it loads.
+  // --at-font-display and --at-font-text come from Harmonic (the block above), with the self-hosted variable font's name first.
+
+  @include repoints.carbon-repoints;
+}
+
+// -- Signal Flow additions -------------------------------------------------
+// Tokens the Signal Flow prototype needs beyond DESIGN.md's core palette. Same rule as above:
+// every hex lives here once; components and pages use only var(--at-*). The registry in
+// design-system-mcp (registry/tokens.json) documents these names and maps the prototype's
+// raw hex values to them; `scripts/check-tokens.mjs` keeps the two in step.
+:root, [data-theme='light'] {
+  // Pastel fills: project cards, theme chips, recommendation panels, board columns.
+  --at-tint-cream: #faf3e6;
+  --at-tint-mint: #e4f3ec;
+  --at-tint-yellow: #fbf3cf;
+  --at-tint-coral: #fbe9e0;
+  --at-tint-lavender: #eeeafa;
+  --at-tint-sky: #e6f2fa;
+  --at-tint-blue: #eef2fa;
+  --at-tint-rose: #fae6ed;
+  --at-tint-peach: #fddcc6;
+  --at-tint-sand: #faf1df;
+  // The bar across the top of an analyzed project's card (and beside its row in the list).
+  --at-analyzed: #9bd5b9;
+  // The page behind white surfaces (the app bar, hero, cards), and the soft glow behind a page's title.
+  --at-page: #f8fafc;
+  // The title region (2026-11-18, "slate blue wash"): a pale slate blue at the top fading into the page colour, no bottom border, so it bleeds into the page. Replaced the violet/blue glow.
+  --at-title-wash-top: #ebf0f7;
+  --at-title-wash: linear-gradient(180deg, var(--at-title-wash-top) 0%, var(--at-page) 100%);
+  // The title bar's ribbons (2026-11-21, design-handoff/title-and-menu): four soft, blurred bands at the right of the bar for a project and for Settings, faded out toward the left. They also use --at-signature-mint, --at-link and --at-glow-violet.
+  --at-ribbon-sky: #8ec5f0;
+  --at-ribbon-lilac: #c3b5f2;
+  --at-ribbon-teal: #2a9d8f;
+  --at-ribbon-mask: #000; // the opaque end of the fade (a mask only reads its opacity)
+  --at-glow-violet: #7c5cd6;
+  --at-glow-blue: #5096e6;
+  // How strong the header glow is (2026-11-17: lighter, the violet most of all; it was 60% violet and 40% blue). Raise to bring colour back.
+  --at-glow-violet-mix: 28%;
+  --at-glow-blue-mix: 30%;
+  // Text that sits on a tint (category badges). Expectation and Delight reuse
+  // --at-signature-forest and --at-ink.
+  --at-on-tint-coral: #7a1f00;   // Pain point
+  --at-on-tint-cream: #5a3d00;   // Need
+  --at-on-tint-yellow: #866a00; // was #8a6d00 (4.41:1 on the yellow tint); this is 4.6:1
+
+  // Neutral states
+  // --at-surface-hover comes from Harmonic (accent).
+  --at-surface-hover-strong: #e2e8f0;
+  --at-surface-slate: #e7edf8; // a grayish-blue band: the recommendation box in an open theme, the project step strip
+  --at-text-tertiary: #64748b;
+  --at-text-disabled: var(--at-border-strong);
+
+  // Left application rail (the 88px toolbar)
+  // Scheme 6a (design-handoff/styles): a dark-gray menu. To go back, restore: rail #181d26, active #333840, text #c9ccd2 (and primary back to #181d26).
+  --at-rail: var(--at-surface-dark);
+  --at-rail-hover: color-mix(in srgb, var(--at-rail-active) 60%, var(--at-rail));
+  --at-rail-active: #334155;
+  --at-rail-text: #cbd5e1;
+  // The "Aurora" highlight panel (Platform Themes, Start here): an indigo ground with a violet and a teal glow. Not a plain colour, so it is outside the colour registry.
+  // The deep-indigo task panel on Platform Themes (2026-11-28; from the design handoff "Deep Indigo Panel"), tuned to sit with the title graphic above it. Written as rgb so they are not registry colours, like the ink below.
+  --at-panel-indigo: rgb(35 43 69); // the panel ground
+  --at-panel-text-muted: rgb(185 193 218); // labels and meta on it
+  --at-panel-divider: rgb(58 68 102); // the lines between rows
+  --at-panel-button-ink: rgb(27 35 51); // text on its white button
+  --at-panel-urgent: rgb(240 160 112); // the high-priority dot
+  --at-panel-ink: rgb(30 41 59); // text on the white button: the menu's slate (written as rgb so it is not a registry colour)
+  // Aurora panel, 2026-11-17 (second pass): mostly the menu's gray, with only a trace of indigo at the upper right and a faint teal at the lower left.
+  // Earlier: indigo ground with strong violet and teal glows (the first version), then the gray-to-indigo blend: both are in docs/STYLE-CHANGES.md.
+  --at-panel-aurora: linear-gradient(90deg, var(--at-rail) 0%, var(--at-rail) 20%, transparent 50%), url("data:image/svg+xml,%3Csvg xmlns=%22http:%2F%2Fwww.w3.org%2F2000%2Fsvg%22 width=%221584%22 height=%22396%22 viewBox=%220 0 1584 396%22%3E%3Cdefs%3E%3ClinearGradient id=%22g0%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23a8d8c4%22/%3E%3Cstop offset=%2270%25%22 stop-color=%22%231b61c9%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23a8d8c4%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g1%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%238ec5f0%22/%3E%3Cstop offset=%2250%25%22 stop-color=%22%237c5cd6%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%231b61c9%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g2%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23c3b5f2%22/%3E%3Cstop offset=%2255%25%22 stop-color=%22%232a9d8f%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23a8d8c4%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g3%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%231b61c9%22/%3E%3Cstop offset=%2260%25%22 stop-color=%22%23a8d8c4%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23c3b5f2%22/%3E%3C/linearGradient%3E%3Cfilter id=%22b%22 x=%22-50%25%22 y=%22-50%25%22 width=%22200%25%22 height=%22200%25%22%3E%3CfeGaussianBlur stdDeviation=%2214%22/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%22url(%23b)%22 opacity=%22.55%22%3E%3Cellipse cx=%221030.0%22 cy=%22217.79999999999995%22 rx=%22150.0%22 ry=%22336.59999999999997%22 fill=%22url(%23g0)%22 transform=%22rotate(-32 1030.0 217.79999999999995)%22/%3E%3Cellipse cx=%221205.0%22 cy=%22217.79999999999995%22 rx=%22165.0%22 ry=%22336.59999999999997%22 fill=%22url(%23g1)%22 transform=%22rotate(-32 1205.0 217.79999999999995)%22/%3E%3Cellipse cx=%221350.0%22 cy=%22217.79999999999995%22 rx=%22130.0%22 ry=%22336.59999999999997%22 fill=%22url(%23g2)%22 transform=%22rotate(-26 1350.0 217.79999999999995)%22/%3E%3Cellipse cx=%221500.0%22 cy=%22217.79999999999995%22 rx=%22120.0%22 ry=%22336.59999999999997%22 fill=%22url(%23g3)%22 transform=%22rotate(-36 1500.0 217.79999999999995)%22/%3E%3C/g%3E%3C/svg%3E") right center / cover no-repeat, var(--at-rail); // the LinkedIn banner's ribbons (no lines or dots), faded into the dark gray at the left
+
+  // A single on/off setting that takes effect at once (Carbon's Toggle): link-blue track with a white knob when on; an outlined track with a dark knob when off.
+  --at-toggle-on: var(--at-link);
+  --at-toggle-knob-on: var(--at-canvas);
+  --at-toggle-off-border: var(--at-border-strong);
+  --at-toggle-off-knob: var(--at-muted);
+
+  // Board status accents. Fill = the column's card edge; strong = progress bar and selection ring.
+  --at-status-todo: #cbd5e1;
+  --at-status-todo-strong: #64748b;
+  --at-status-progress: var(--at-tint-yellow);
+  --at-status-progress-strong: #c9a400;
+  --at-status-review: var(--at-tint-mint);
+  --at-status-review-strong: #4a9c7c;
+  --at-status-done: var(--at-tint-cream);
+  --at-status-done-strong: var(--at-signature-mustard);
+}
+
+// -- Buttons -------------------------------------------------------------
+// Carbon ships buttons square with blue/gray fills. Mapped per kind onto
+// DESIGN.md's button pair, at app density (button-sm type, rounded.md):
+// - primary   → button-primary (near-black, one per viewport)
+// - secondary → button-secondary (white, ink text, hairline outline)
+// - tertiary  → button-secondary-on-dark (same white button; it stays
+//               white on dark surfaces like the checkpoint card)
+// - ghost     → quiet ink text, soft fill on hover (nav rows, inline links)
+.cds--btn {
+  border-radius: var(--at-radius-md);
+  padding-inline: var(--at-space-md);
+  @include tokens.role('button-sm');
+}
+
+.cds--btn--sm {
+  padding-inline: var(--at-space-sm);
+}
+
+// Carbon pins a button's icon to the right edge, so labelled icon buttons
+// keep room for it; the padding above would otherwise put the icon on the text.
+.cds--btn:has(> .cds--btn__icon):not(.cds--btn--icon-only) {
+  padding-inline-end: calc(var(--at-space-md) + 1rem + var(--at-space-sm));
+}
+
+.cds--btn--sm:has(> .cds--btn__icon):not(.cds--btn--icon-only) {
+  padding-inline-end: calc(var(--at-space-sm) + 1rem + var(--at-space-sm));
+}
+
+.cds--btn--primary {
+  background: var(--at-primary);
+  color: var(--at-on-primary);
+
+  &:hover {
+    background: var(--at-primary-active);
+  }
+}
+
+.cds--btn--secondary,
+.cds--btn--tertiary {
+  background: var(--at-canvas);
+  color: var(--at-ink);
+  border: 1px solid var(--at-hairline);
+
+  &:hover {
+    background: var(--at-surface-soft);
+    color: var(--at-ink);
+    border-color: var(--at-border-strong);
+  }
+
+  &:active {
+    background: var(--at-surface-strong);
+    color: var(--at-ink);
+  }
+}
+
+.cds--btn--ghost {
+  color: var(--at-ink);
+
+  &:hover {
+    background: var(--at-surface-soft);
+    color: var(--at-ink);
+  }
+
+  &:active {
+    background: var(--at-surface-strong);
+  }
+}
+
+// -- Tags → badges: rounded.sm chips in the 12px meta role ---------------
+// DESIGN.md: "Don't use rounded.pill outside the pricing surface." At
+// badge height rounded.md still reads as a pill, so badges use sm.
+.cds--tag--outline:not(.cds--tag--operational):not(span):not([disabled]) {
+  box-shadow: inset 0 0 0 1px var(--at-border-strong); // the outline tag's edge: a quiet gray, not the primary colour
+}
+
+.cds--tag {
+  border-radius: var(--at-radius-full); // pills, as in the success view and the Measure design
+  @include tokens.role('meta');
+  font-weight: 500;
+}
+
+// -- Tabs, restyled as a segmented switcher (rounded.sm, not pill) ------
+.cds--tabs .cds--tab--list {
+  display: inline-flex;
+  gap: 0.125rem;
+  padding: var(--at-space-xxs);
+  background: var(--at-surface-soft);
+  border-radius: var(--at-radius-md);
+}
+
+// Toggle. Carbon fills the off track grey and the on track green with a check; here off is an outlined track and on is the link blue, both with a round knob.
+// The track keeps its size: the border is part of it, and the knob sits one pixel inside.
+.cds--toggle__switch {
+  box-sizing: border-box;
+  border: 0.125rem solid var(--at-toggle-off-border);
+  background-color: transparent;
+
+  &::before {
+    background-color: var(--at-toggle-off-knob);
+    inset-block-start: 1px;
+    inset-inline-start: 1px;
+  }
+}
+
+.cds--toggle__switch--checked {
+  border-color: var(--at-toggle-on);
+  background-color: var(--at-toggle-on);
+
+  &::before { background-color: var(--at-toggle-knob-on); }
+}
+
+.cds--toggle__check { display: none; }
+
+.cds--toggle--disabled .cds--toggle__switch {
+  border-color: var(--at-hairline);
+  background-color: transparent;
+
+  &::before { background-color: var(--at-text-disabled); }
+}
+
+.cds--tabs .cds--tabs__nav-link {
+  border-radius: var(--at-radius-sm);
+  padding-inline: var(--at-space-md);
+}
+
+.cds--tabs .cds--tabs__nav-item {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.cds--tabs .cds--tabs__nav-item--selected {
+  border-block-end: none !important;
+  box-shadow: none !important;
+  background: var(--at-surface-dark);
+  border-radius: var(--at-radius-sm);
+}
+
+// Carbon puts --selected and __nav-link on the same <button>, so the text
+// color has to target that button (and its label span) directly — a
+// descendant `.--selected .__nav-link` selector never matches.
+.cds--tabs .cds--tabs__nav-item--selected,
+.cds--tabs .cds--tabs__nav-item--selected:hover,
+.cds--tabs .cds--tabs__nav-item--selected .cds--tabs__nav-item-label {
+  color: var(--at-on-dark) !important;
+}
+
+.cds--tabs .cds--tabs__nav-item--selected:hover {
+  background: var(--at-surface-dark);
+}
+
+.cds--tabs .cds--tabs__nav-item:not(.cds--tabs__nav-item--selected):hover {
+  background: color-mix(in srgb, var(--at-ink) 6%, transparent);
+  border-radius: var(--at-radius-sm);
+}
+
+// -- Form fields: white, outlined on all sides, same as the buttons -------
+// Carbon's fields are gray-filled with only a bottom border. Here the fill is solid white (so a field stays crisp on the
+// grey page behind it) and the border and corners are the buttons' own: the light hairline all round, the strong border on
+// hover (as a button gets), and rounded.md corners. The focus ring is Carbon's, in ink, so a focused field is never subtle.
+.cds--text-input,
+.cds--text-area,
+.cds--select-input,
+.cds--search-input,
+.cds--number input[type='number'],
+.cds--date-picker__input,
+.cds--list-box,
+.cds--list-box__field {
+  background: var(--at-canvas);
+  border-radius: var(--at-radius-md);
+}
+
+.cds--text-input,
+.cds--text-area,
+.cds--select-input,
+.cds--search-input,
+.cds--number input[type='number'],
+.cds--date-picker__input,
+.cds--list-box {
+  border: 1px solid var(--at-hairline);
+
+  &:hover:not(:focus):not(:disabled):not([readonly]) { border-color: var(--at-border-strong); }
+}
+
+// The list box paints its own bottom rule and fill; the outer box carries the outline now.
+.cds--list-box .cds--list-box__field {
+  border: 0;
+}
+
+.cds--list-box__menu {
+  border-radius: 0 0 var(--at-radius-md) var(--at-radius-md);
+}
+
+// Read-only and disabled fields stay quiet: a hairline, no emphasis.
+.cds--text-input[readonly],
+.cds--text-area[readonly],
+.cds--text-input:disabled,
+.cds--text-area:disabled,
+.cds--select-input:disabled,
+.cds--search-input:disabled,
+.cds--list-box--disabled,
+.cds--list-box--disabled .cds--list-box__field {
+  border-color: var(--at-hairline);
+  background: transparent;
+}
+
+// Invalid fields keep Carbon's red outline, drawn over the border.
+.cds--text-input--invalid,
+.cds--text-area--invalid,
+.cds--list-box--invalid {
+  border-color: var(--cds-support-error);
+}
+
+.cds--text-input__field-outer-wrapper .cds--text-input,
+.cds--form-item .cds--text-input {
+  block-size: 2.75rem; // 44px
+}
+
+body {
+  font-family: var(--at-font-text);
+  font-optical-sizing: auto;
+  background: var(--at-page);
+}
+
+// -- Modal close button: quiet icon button in ink, soft fill on hover -----------------
+.cds--modal .cds--modal-close {
+  background: transparent;
+  color: var(--at-ink);
+
+  &:hover {
+    background: var(--at-surface-soft);
+  }
+
+  &:active {
+    background: var(--at-surface-strong);
+  }
+
+  .cds--modal-close__icon,
+  svg {
+    fill: var(--at-ink);
+  }
+}
+
+// The close button says what it is by its icon alone: no "Close" tooltip on it, anywhere.
+.cds--modal-close-button .cds--popover-content,
+.cds--modal-close-button .cds--tooltip-content { display: none; }
+
+// -- Dialogs and overflow menus ------------------------------------------------------
+// Carbon's modal is square with edge-to-edge footer buttons; here it is a rounded white card with the
+// buttons sitting at the right at their own width, and a delete button in the signature rust.
+.cds--modal-container {
+  background: var(--at-canvas);
+  border-radius: var(--at-radius-lg);
+  box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--at-ink) 18%, transparent);
+  overflow: hidden;
+}
+
+.cds--modal-header {
+  padding-block-start: var(--at-space-lg);
+  padding-inline: var(--at-space-lg) var(--at-space-xxl);
+  margin-block-end: var(--at-space-sm);
+}
+
+.cds--modal-content {
+  padding-inline: var(--at-space-lg);
+  padding-block-end: 0;
+  margin-block-end: var(--at-space-lg);
+}
+
+.cds--modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--at-space-sm);
+  block-size: auto;
+  padding: 0 var(--at-space-lg) var(--at-space-lg);
+
+  .cds--btn {
+    flex: 0 0 auto;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: 2.75rem;
+    min-block-size: 2.75rem;
+    margin: 0;
+    padding: 0 var(--at-space-md) !important; // Carbon pads the label to the top of a tall button
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.cds--btn--danger {
+  background: var(--at-signature-coral);
+  border: 0;
+  color: var(--at-on-primary);
+
+  &:hover,
+  &:focus {
+    background: color-mix(in srgb, var(--at-signature-coral) 85%, var(--at-ink));
+    color: var(--at-on-primary);
+  }
+}
+
+// The menu behind a card's "⋯": a white rounded popup, with the delete entry in rust text rather than a red block.
+.cds--overflow-menu-options {
+  background: var(--at-canvas);
+  border: 1px solid var(--at-hairline);
+  border-radius: var(--at-radius-md);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--at-ink) 14%, transparent);
+  // As wide as its longest entry (Carbon fixes 10rem and cuts the text off with an ellipsis), up to the screen's width.
+  inline-size: max-content;
+  min-inline-size: 10rem;
+  max-inline-size: calc(100vw - 2rem);
+}
+
+.cds--overflow-menu-options__btn {
+  color: var(--at-ink);
+  max-inline-size: none;
+  text-overflow: clip;
+}
+
+.cds--overflow-menu-options__option--danger .cds--overflow-menu-options__btn,
+.cds--overflow-menu-options__option--danger .cds--overflow-menu-options__btn:hover,
+.cds--overflow-menu-options__option--danger .cds--overflow-menu-options__btn:focus {
+  background: transparent;
+  color: var(--at-signature-coral);
+}
+
+.cds--overflow-menu-options__option--danger .cds--overflow-menu-options__btn:hover {
+  background: var(--at-tint-coral);
+}
+
+// Cancel sits beside the delete button as the quiet outlined one (Carbon paints its text white on a white fill here).
+.cds--modal-footer .cds--btn--secondary {
+  background: var(--at-canvas);
+  border: 1px solid var(--at-hairline);
+  color: var(--at-ink);
+
+  &:hover,
+  &:focus {
+    background: var(--at-surface-soft);
+    border-color: var(--at-border-strong);
+    color: var(--at-ink);
+  }
+}
+
+.cds--modal-footer .cds--btn--danger:focus {
+  box-shadow: inset 0 0 0 1px var(--at-canvas), 0 0 0 2px var(--at-signature-coral);
+}
+
+// -- Focus rings: for the keyboard, not for the mouse ---------------------
+// Carbon draws its ink focus ring on :focus, so a button, accordion heading, tab or modal close that was only clicked kept a black box
+// until something else was clicked. The ring is what tells a keyboard user where they are (WCAG 2.4.7), so it stays on :focus-visible,
+// which a browser sets for keyboard use (and never for a mouse click); a mouse click no longer leaves it behind.
+.cds--accordion__heading:focus:not(:focus-visible),
+.cds--modal-close:focus:not(:focus-visible),
+.cds--btn:focus:not(:focus-visible),
+.cds--tabs .cds--tabs__nav-link:focus:not(:focus-visible),
+.cds--tabs .cds--tabs__nav-item:focus:not(:focus-visible),
+// ...and while the last input was a pointer (src/inputMode.ts), also when script moved the focus there (a modal's close button, a drawer's first control).
+html[data-input='pointer'] .cds--accordion__heading:focus,
+html[data-input='pointer'] .cds--modal-close:focus,
+html[data-input='pointer'] .cds--btn:focus,
+html[data-input='pointer'] .cds--tabs .cds--tabs__nav-link:focus,
+html[data-input='pointer'] .cds--tabs .cds--tabs__nav-item:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+// Carbon also recolours the border on :focus: put each kind's own border back (the modal close, a primary button in Carbon, goes last).
+.cds--btn--primary:focus:not(:focus-visible),
+html[data-input='pointer'] .cds--btn--primary:focus { border-color: var(--at-primary); }
+.cds--btn--ghost:focus:not(:focus-visible),
+.cds--modal-close:focus:not(:focus-visible),
+html[data-input='pointer'] .cds--btn--ghost:focus,
+html[data-input='pointer'] .cds--modal-close:focus { border-color: transparent; }
+.cds--btn--secondary:focus:not(:focus-visible):not(:hover),
+.cds--btn--tertiary:focus:not(:focus-visible):not(:hover),
+html[data-input='pointer'] .cds--btn--secondary:focus:not(:hover),
+html[data-input='pointer'] .cds--btn--tertiary:focus:not(:hover) { border-color: var(--at-hairline); }
+
+// A soft fill, not a black box, for the focused menu entry.
+.cds--overflow-menu-options__btn:focus {
+  outline: none;
+  box-shadow: none;
+  background: var(--at-surface-soft);
+}
+
+// Loading placeholders (Carbon's skeleton components, see src/components/Skeletons.tsx): the shimmer stops for people who ask for less motion.
+@media (prefers-reduced-motion: reduce) {
+  .cds--skeleton__text::before,
+  .cds--skeleton__placeholder::before,
+  .cds--skeleton__icon::before,
+  .cds--skeleton:not(.cds--skeleton__placeholder)::before {
+    animation: none !important;
+  }
+}

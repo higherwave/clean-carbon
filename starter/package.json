@@ -1,0 +1,33 @@
+{
+  "name": "clean-carbon-starter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "A page on Clean Carbon, checked against the design rules and published to Harmonic Current work.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "design-rules check",
+    "publish:design": "design-rules check && vite build && node --env-file-if-exists=.env.local node_modules/@higherwave/design-rules-cli/bin.js publish dist"
+  },
+  "dependencies": {
+    "@carbon/icons-react": "11.92.0",
+    "@carbon/react": "1.121.0",
+    "@fontsource-variable/inter": "5.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@higherwave/design-rules": "file:vendor/design-rules/packages/rules",
+    "@higherwave/design-rules-cli": "file:vendor/design-rules/packages/cli",
+    "@higherwave/design-rules-mcp": "file:vendor/design-rules/packages/mcp",
+    "@modelcontextprotocol/server": "2.5.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "sass": "1.108.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "zod": "4.6.7"
+  }
+}

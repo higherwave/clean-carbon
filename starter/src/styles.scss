@@ -1,0 +1,11 @@
+// Carbon's components, then the Clean Carbon tokens (light, and dark under data-theme="dark"). Carbon's own web fonts are off: the page uses Inter,
+// which main.tsx loads with the page.
+@use '@carbon/react' with ($css--font-face: false);
+@use './scss/theme';
+@use './scss/theme-dark';
+
+body {
+  margin: 0;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+}

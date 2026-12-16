@@ -1,0 +1,14 @@
+{
+  "note": "Settings for the design-rules command and the design-rules MCP server: the pinned Clean Carbon pack, and the page source it checks. The token sources in src/scss are left out: they are where the values are written once.",
+  "pack": "vendor/design-rules/pack",
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "src/scss/theme.scss",
+    "src/scss/theme-dark.scss",
+    "src/scss/_repoints.scss",
+    "src/scss/tokens.scss"
+  ],
+  "restricted": []
+}
