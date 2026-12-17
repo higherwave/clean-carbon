@@ -109,6 +109,8 @@ starter/vendor/design-rules/packages/cli/bin.d.ts
 starter/vendor/design-rules/packages/cli/bin.js
 starter/vendor/design-rules/packages/cli/cli.d.ts
 starter/vendor/design-rules/packages/cli/cli.js
+starter/vendor/design-rules/packages/cli/compare.d.ts
+starter/vendor/design-rules/packages/cli/compare.js
 starter/vendor/design-rules/packages/cli/harmonic.d.ts
 starter/vendor/design-rules/packages/cli/harmonic.js
 starter/vendor/design-rules/packages/cli/init.d.ts
