@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "check": "design-rules check",
-    "publish:design": "design-rules check && vite build && node --env-file-if-exists=.env.local node_modules/@higherwave/design-rules-cli/bin.js publish dist"
+    "publish:design": "design-rules check && vite build && node --env-file-if-exists=.env.local node_modules/@higherwave/design-rules-cli/bin.js publish dist --source src"
   },
   "dependencies": {
     "@carbon/icons-react": "11.92.0",
