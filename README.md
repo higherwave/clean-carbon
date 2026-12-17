@@ -1,6 +1,6 @@
-# Clean Carbon
+# Harmonic design system
 
-The Clean Carbon design system: Carbon's components with a restyled token layer. This repository is written by a script from the design system's sources. **Do not edit it by hand**; changes made here are overwritten.
+The Harmonic design system: IBM's Carbon components with a restyled token layer. This repository is written by a script from the design system's sources. **Do not edit it by hand**; changes made here are overwritten.
 
 - Follows Harmonic design system **version 1** (core release 1.0).
 - Source stamp: `a2c12e4a1ed7`.
@@ -20,7 +20,7 @@ The Clean Carbon design system: Carbon's components with a restyled token layer.
 | `reference-patterns/` | 12 worked examples with code. |
 | `versions.json` | The exact package versions (Carbon 1.121.0). |
 | `examples/` | A small example page. |
-| `starter/` | A Vite + React project on Clean Carbon to build a design in, check it and publish it to Harmonic's Current work (see its README). |
+| `starter/` | A Vite + React project on the Harmonic design system to build a design in, check it and publish it to Harmonic's Current work (see its README). |
 
 ## Use
 

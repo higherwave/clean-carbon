@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "A page on Clean Carbon, checked against the design rules and published to Harmonic Current work.",
+  "description": "A page on the Harmonic design system, checked against the design rules and published to Harmonic Current work.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

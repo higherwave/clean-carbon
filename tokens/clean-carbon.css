@@ -1,5 +1,5 @@
-/* Clean Carbon tokens: light (the default) and dark, then one class per type role. Use var(--at-*) and var(--cds-*) only, never a literal color.
-   Written by a script from the Clean Carbon sources. Do not edit by hand: change the token in Harmonic or in the app, then run the sync. */
+/* Harmonic tokens: light (the default) and dark, then one class per type role. Use var(--at-*) and var(--cds-*) only, never a literal color.
+   Written by a script from the Harmonic sources. Do not edit by hand: change the token in Harmonic or in the app, then run the sync. */
 
 :root, [data-theme=light] {
   --at-canvas: #ffffff;

@@ -1,6 +1,6 @@
-# Building a design on Clean Carbon
+# Building a design on the Harmonic design system
 
-This project turns a design (from Claude Design or a description) into a page on Clean Carbon, checks it, and publishes it to Harmonic's Current work,
+This project turns a design (from Claude Design or a description) into a page on the Harmonic design system, checks it, and publishes it to Harmonic's Current work,
 where the team reviews it. Read `DESIGN-BRIEF.md` first; every rule there is checked.
 
 ## How to work

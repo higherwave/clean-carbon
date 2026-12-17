@@ -1,6 +1,6 @@
-# Clean Carbon starter
+# Harmonic starter
 
-A page on Clean Carbon (Carbon 1.121.0 with the Clean Carbon tokens), checked against the design rules and published to Harmonic's Current work.
+A page on the Harmonic design system (IBM's Carbon 1.121.0 with the Harmonic tokens), checked against the design rules and published to Harmonic's Current work.
 Written by a script from the design system's sources: do not edit it here; copy the folder and work in the copy.
 
 ```sh
