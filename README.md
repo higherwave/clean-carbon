@@ -17,7 +17,7 @@ The Harmonic design system: IBM's Carbon components with a restyled token layer.
 | `rules/components.json` | The Carbon components a page may use. |
 | `slots/` | 23 slots (the larger blocks), with sample content. |
 | `page-patterns/` | 2 page patterns, with sample data. |
-| `reference-patterns/` | 12 worked examples with code. |
+| `reference-patterns/` | 3 worked examples with code. |
 | `versions.json` | The exact package versions (Carbon 1.121.0). |
 | `examples/` | A small example page. |
 | `starter/` | A Vite + React project on the Harmonic design system to build a design in, check it and publish it to Harmonic's Current work (see its README). |

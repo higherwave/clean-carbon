@@ -22,6 +22,6 @@ Read this before drawing anything. Everything you make is checked against these 
 - `harmonic/`: the released design system version these tokens follow.
 - `slots/`: 23 slots, each with the Carbon components that fill it, its rules and sample content.
 - `page-patterns/`: 2 page patterns built from slots, with sample data.
-- `reference-patterns/`: 12 worked examples with code, from pages the app already has.
+- `reference-patterns/`: 3 worked examples with code, from pages the app already has.
 - `versions.json`: the exact versions of Carbon, React and the font that the app runs. Build with these.
 - `examples/`: a small static page that shows the tokens and the page structure. It is plain HTML so it needs no build; in React, use the Carbon components from rule 3 for the same elements.
