@@ -97,6 +97,8 @@ starter/vendor/design-rules/packages/cli/harmonic.d.ts
 starter/vendor/design-rules/packages/cli/harmonic.js
 starter/vendor/design-rules/packages/cli/init.d.ts
 starter/vendor/design-rules/packages/cli/init.js
+starter/vendor/design-rules/packages/cli/monitor.d.ts
+starter/vendor/design-rules/packages/cli/monitor.js
 starter/vendor/design-rules/packages/cli/package.json
 starter/vendor/design-rules/packages/mcp/package.json
 starter/vendor/design-rules/packages/mcp/stdio.d.ts
@@ -105,6 +107,8 @@ starter/vendor/design-rules/packages/mcp/tools.d.ts
 starter/vendor/design-rules/packages/mcp/tools.js
 starter/vendor/design-rules/packages/rules/chartColours.d.ts
 starter/vendor/design-rules/packages/rules/chartColours.js
+starter/vendor/design-rules/packages/rules/collect.d.ts
+starter/vendor/design-rules/packages/rules/collect.js
 starter/vendor/design-rules/packages/rules/color.d.ts
 starter/vendor/design-rules/packages/rules/color.js
 starter/vendor/design-rules/packages/rules/config.d.ts
