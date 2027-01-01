@@ -16,6 +16,7 @@ scss/theme.scss
 scss/tokens.scss
 slots/bulk-action-table.json
 slots/choice-cards.json
+slots/collapsible-card.json
 slots/compare-categories.json
 slots/confirm-dialog.json
 slots/data-table.json
@@ -23,7 +24,9 @@ slots/detail-panel.json
 slots/edit-bar.json
 slots/empty-state.json
 slots/expandable-table.json
+slots/filter-bar.json
 slots/filter-rail.json
+slots/form-dialog.json
 slots/form-section.json
 slots/inline-notice.json
 slots/key-figures.json
@@ -59,6 +62,7 @@ starter/vendor/design-rules/SOURCE.json
 starter/vendor/design-rules/pack/components.json
 starter/vendor/design-rules/pack/mappings/bulk-action-table.json
 starter/vendor/design-rules/pack/mappings/choice-cards.json
+starter/vendor/design-rules/pack/mappings/collapsible-card.json
 starter/vendor/design-rules/pack/mappings/compare-categories.json
 starter/vendor/design-rules/pack/mappings/confirm-dialog.json
 starter/vendor/design-rules/pack/mappings/data-table.json
@@ -66,7 +70,9 @@ starter/vendor/design-rules/pack/mappings/detail-panel.json
 starter/vendor/design-rules/pack/mappings/edit-bar.json
 starter/vendor/design-rules/pack/mappings/empty-state.json
 starter/vendor/design-rules/pack/mappings/expandable-table.json
+starter/vendor/design-rules/pack/mappings/filter-bar.json
 starter/vendor/design-rules/pack/mappings/filter-rail.json
+starter/vendor/design-rules/pack/mappings/form-dialog.json
 starter/vendor/design-rules/pack/mappings/form-section.json
 starter/vendor/design-rules/pack/mappings/inline-notice.json
 starter/vendor/design-rules/pack/mappings/key-figures.json
